@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LE ROYAUME DES BOULES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#172b48;padding:25px 15px;text-align:center}
+h1{color:#f6c453;font-size:25px}
+main{padding:15px;max-width:650px;margin:auto}
+.card{background:#1d2b40;padding:16px;border-radius:14px;margin:15px 0}
+button{background:#eab83e;color:#172033;border:0;padding:12px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
+input,textarea{width:100%;padding:12px;border-radius:8px;border:0;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.ball{background:#304866;padding:9px 0;text-align:center;border-radius:6px;font-size:13px}
+.result{font-size:25px;color:#f6c453;text-align:center;line-height:2}
+small{color:#c1cad7}
+.hidden{display:none}
+h2{color:#f6c453}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 LE ROYAUME DES BOULES</h1>
+<p>Analyse • Statistiques • Pronostics</p>
+</header>
+<main>
+<div class="card">
+<h2>🎯 Générateur de combinaisons</h2>
+<p>Génère 5 numéros distincts de 00 à 99.</p>
+<button onclick="generer()">GÉNÉRER</button>
+<div class="result" id="resultat">00 - 00 - 00 - 00 - 00</div>
+<small>Combinaisons aléatoires, sans garantie de gain.</small>
+</div>
+
+<div class="card">
+<h2>🔢 Tableau des 100 boules</h2>
+<div class="grid" id="boules"></div>
+</div>
+
+<div class="card">
+<h2>📊 Analyse</h2>
+<p>Nombre de boules : <b>100</b></p>
+<p>Numéros disponibles : <b>00 à 99</b></p>
+<p id="stat">Aucune analyse effectuée.</p>
+</div>
+
+<div class="card">
+<h2>👑 Espace administrateur</h2>
+<button onclick="admin()">Ouvrir l'administration</button>
+<div id="administration" class="hidden">
+<p>Publier un pronostic :</p>
+<textarea id="publication" placeholder="Écris ton pronostic ici..."></textarea>
+<button onclick="publier()">PUBLIER</button>
+</div>
+</div>
+
+<div class="card">
+<h2>📢 Pronostics publiés</h2>
+<div id="publications">Aucun pronostic publié.</div>
+</div>
+
+<div class="card">
+<h2>⚠️ Jeu responsable</h2>
+<p>Les pronostics ne garantissent aucun gain. Jouez toujours de manière responsable et ne misez jamais l'argent nécessaire à vos besoins.</p>
+</div>
+</main>
+<script>
+const grille=document.getElementById("boules");
+for(let i=0;i<100;i++){
+let b=document.createElement("div");
+b.className="ball";
+b.textContent=String(i).padStart(2,"0");
+grille.appendChild(b);
+}
+function generer(){
+let n=[];
+while(n.length<5){
+let x=Math.floor(Math.random()*100);
+if(!n.includes(x))n.push(x);
+}
+n.sort((a,b)=>a-b);
+document.getElementById("resultat").textContent=
+n.map(x=>String(x).padStart(2,"0")).join(" - ");
+document.getElementById("stat").textContent=
+"Combinaison générée : "+new Date().toLocaleString("fr-FR");
+}
+function admin(){
+document.getElementById("administration").classList.toggle("hidden");
+}
+function publier(){
+let t=document.getElementById("publication").value.trim();
+if(!t)return alert("Écris un pronostic.");
+let anciens=JSON.parse(localStorage.getItem("pronostics")||"[]");
+anciens.unshift(t);
+localStorage.setItem("pronostics",JSON.stringify(anciens));
+document.getElementById("publication").value="";
+afficher();
+}
+function afficher(){
+let p=JSON.parse(localStorage.getItem("pronostics")||"[]");
+document.getElementById("publications").innerHTML=
+p.length?p.map(x=>"<p>"+x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</p>").join("<hr>"):"Aucun pronostic publié.";
+}
+afficher();
+</script>
+</body>
+</html>

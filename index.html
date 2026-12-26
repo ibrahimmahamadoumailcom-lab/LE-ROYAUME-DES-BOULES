@@ -7,105 +7,189 @@
 <title>LE ROYAUME DES BOULES</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{background:#172b48;padding:25px 15px;text-align:center}
-h1{color:#f6c453;font-size:25px}
-main{padding:15px;max-width:650px;margin:auto}
-.card{background:#1d2b40;padding:16px;border-radius:14px;margin:15px 0}
-button{background:#eab83e;color:#172033;border:0;padding:12px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
-input,textarea{width:100%;padding:12px;border-radius:8px;border:0;margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
-.ball{background:#304866;padding:9px 0;text-align:center;border-radius:6px;font-size:13px}
-.result{font-size:25px;color:#f6c453;text-align:center;line-height:2}
-small{color:#c1cad7}
-.hidden{display:none}
-h2{color:#f6c453}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px 10px;background:#171717;border-bottom:3px solid gold}
+h1{color:gold;margin:5px;font-size:25px}
+header p{color:#ddd}
+main{max-width:750px;margin:auto;padding:15px}
+.card{background:#202020;border:1px solid #9b781c;border-radius:12px;padding:16px;margin:15px 0}
+h2{color:gold;font-size:19px}
+select,input,button{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:0;font-size:16px}
+select,input{background:#333;color:white}
+button{background:gold;color:#111;font-weight:bold;cursor:pointer}
+button.secondary{background:#444;color:white}
+.balls{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.ball{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:gold;color:#111;font-weight:bold;font-size:18px}
+.result{background:#111;padding:12px;border-radius:8px;white-space:pre-wrap;line-height:1.7}
+small{color:#bbb}
+footer{text-align:center;color:gold;padding:20px}
 </style>
 </head>
 <body>
 <header>
-<h1>👑 LE ROYAUME DES BOULES</h1>
-<p>Analyse • Statistiques • Pronostics</p>
+<h1>👑 LE ROYAUME DES BOULES 👑</h1>
+<p>PRONOSTICS AFRIQUE • GÉNÉRATEUR 5/90</p>
 </header>
+
 <main>
 <div class="card">
-<h2>🎯 Générateur de combinaisons</h2>
-<p>Génère 5 numéros distincts de 00 à 99.</p>
-<button onclick="generer()">GÉNÉRER</button>
-<div class="result" id="resultat">00 - 00 - 00 - 00 - 00</div>
-<small>Combinaisons aléatoires, sans garantie de gain.</small>
+<h2>🌍 CHOISIR LE PAYS</h2>
+<select id="country">
+<option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option>
+<option value="Bénin">🇧🇯 Bénin</option>
+<option value="Niger">🇳🇪 Niger</option>
+</select>
 </div>
 
 <div class="card">
-<h2>🔢 Tableau des 100 boules</h2>
-<div class="grid" id="boules"></div>
+<h2>🎯 GÉNÉRATEUR AUTOMATIQUE 5/90</h2>
+<p>Génère cinq boules distinctes entre 01 et 90.</p>
+<button onclick="generate()">GÉNÉRER MES 5 BOULES</button>
+<div id="balls" class="balls"></div>
+<div id="copyResult" class="result">Ton pronostic apparaîtra ici.</div>
+<button onclick="copyPronostic()">📋 COPIER LE PRONOSTIC</button>
 </div>
 
 <div class="card">
-<h2>📊 Analyse</h2>
-<p>Nombre de boules : <b>100</b></p>
-<p>Numéros disponibles : <b>00 à 99</b></p>
-<p id="stat">Aucune analyse effectuée.</p>
+<h2>🔥 LES BOULES LES PLUS FRÉQUENTES</h2>
+<p>Classement calculé à partir des résultats que tu enregistres.</p>
+<div id="statistics">Aucun résultat enregistré.</div>
 </div>
 
 <div class="card">
-<h2>👑 Espace administrateur</h2>
-<button onclick="admin()">Ouvrir l'administration</button>
-<div id="administration" class="hidden">
-<p>Publier un pronostic :</p>
-<textarea id="publication" placeholder="Écris ton pronostic ici..."></textarea>
-<button onclick="publier()">PUBLIER</button>
-</div>
+<h2>📝 ENREGISTRER UN RÉSULTAT OFFICIEL</h2>
+<label>Pays</label>
+<select id="resultCountry">
+<option>Côte d'Ivoire</option>
+<option>Bénin</option>
+<option>Niger</option>
+</select>
+<label>Date du tirage</label>
+<input type="date" id="resultDate">
+<label>Les cinq boules gagnantes (séparées par des virgules)</label>
+<input id="resultNumbers" placeholder="Exemple : 05, 17, 28, 44, 71">
+<button onclick="saveResult()">ENREGISTRER LE RÉSULTAT</button>
 </div>
 
 <div class="card">
-<h2>📢 Pronostics publiés</h2>
-<div id="publications">Aucun pronostic publié.</div>
+<h2>📚 ARCHIVES DES RÉSULTATS</h2>
+<div id="archives">Aucune archive pour le moment.</div>
 </div>
 
 <div class="card">
-<h2>⚠️ Jeu responsable</h2>
-<p>Les pronostics ne garantissent aucun gain. Jouez toujours de manière responsable et ne misez jamais l'argent nécessaire à vos besoins.</p>
+<h2>📢 MES PRONOSTICS À PUBLIER</h2>
+<div id="history">Aucun pronostic généré.</div>
 </div>
 </main>
+
+<footer>
+👑 C'EST DU ROI 💯👑💯
+</footer>
+
 <script>
-const grille=document.getElementById("boules");
-for(let i=0;i<100;i++){
-let b=document.createElement("div");
-b.className="ball";
-b.textContent=String(i).padStart(2,"0");
-grille.appendChild(b);
+const countries=["Côte d'Ivoire","Bénin","Niger"];
+let lastNumbers=[];
+let pronostics=JSON.parse(localStorage.getItem("pronostics")||"[]");
+let results=JSON.parse(localStorage.getItem("results")||"[]");
+
+function frequency(country){
+let counts={};
+for(let i=1;i<=90;i++) counts[i]=0;
+results.filter(r=>r.country===country).forEach(r=>{
+r.numbers.forEach(n=>counts[n]++);
+});
+return Object.entries(counts)
+.sort((a,b)=>b[1]-a[1]);
 }
-function generer(){
-let n=[];
-while(n.length<5){
-let x=Math.floor(Math.random()*100);
-if(!n.includes(x))n.push(x);
+
+function generate(){
+const country=document.getElementById("country").value;
+const freq=frequency(country);
+let pool=[];
+freq.forEach(([n,count])=>{
+for(let i=0;i<count;i++) pool.push(Number(n));
+});
+let chosen=[];
+while(chosen.length<5){
+let n;
+if(pool.length && Math.random()<0.65){
+n=pool[Math.floor(Math.random()*pool.length)];
+}else{
+n=Math.floor(Math.random()*90)+1;
 }
-n.sort((a,b)=>a-b);
-document.getElementById("resultat").textContent=
-n.map(x=>String(x).padStart(2,"0")).join(" - ");
-document.getElementById("stat").textContent=
-"Combinaison générée : "+new Date().toLocaleString("fr-FR");
+if(!chosen.includes(n)) chosen.push(n);
 }
-function admin(){
-document.getElementById("administration").classList.toggle("hidden");
+chosen.sort((a,b)=>a-b);
+lastNumbers=chosen;
+document.getElementById("balls").innerHTML=
+chosen.map(n=>'<div class="ball">'+String(n).padStart(2,"0")+'</div>').join("");
+let text="👑 LE ROYAUME DES BOULES 👑\n"+
+"🇨🇮 🇧🇯 🇳🇪 PRONOSTIC AFRIQUE\n"+
+"Pays : "+country+"\n"+
+"Jeu : 5/90\n"+
+"Boules : "+chosen.map(n=>String(n).padStart(2,"0")).join(" - ")+"\n"+
+"C'est du Roi 💯👑💯";
+document.getElementById("copyResult").textContent=text;
+pronostics.unshift({country,numbers:chosen,date:new Date().toLocaleString("fr-FR")});
+localStorage.setItem("pronostics",JSON.stringify(pronostics));
+showHistory();
 }
-function publier(){
-let t=document.getElementById("publication").value.trim();
-if(!t)return alert("Écris un pronostic.");
-let anciens=JSON.parse(localStorage.getItem("pronostics")||"[]");
-anciens.unshift(t);
-localStorage.setItem("pronostics",JSON.stringify(anciens));
-document.getElementById("publication").value="";
-afficher();
+
+function copyPronostic(){
+let text=document.getElementById("copyResult").textContent;
+if(!lastNumbers.length){alert("Génère d'abord un pronostic.");return;}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(()=>alert("Pronostic copié !"));
+}else{
+let area=document.createElement("textarea");
+area.value=text;document.body.appendChild(area);
+area.select();document.execCommand("copy");area.remove();
+alert("Pronostic copié !");
 }
-function afficher(){
-let p=JSON.parse(localStorage.getItem("pronostics")||"[]");
-document.getElementById("publications").innerHTML=
-p.length?p.map(x=>"<p>"+x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</p>").join("<hr>"):"Aucun pronostic publié.";
 }
-afficher();
+
+function saveResult(){
+let country=document.getElementById("resultCountry").value;
+let date=document.getElementById("resultDate").value;
+let values=document.getElementById("resultNumbers").value
+.split(/[,;\s-]+/).filter(Boolean).map(Number);
+if(!date || values.length!==5 || values.some(n=>!Number.isInteger(n)||n<1||n>90) || new Set(values).size!==5){
+alert("Entre une date et cinq numéros différents entre 01 et 90.");return;
+}
+results.unshift({country,date,numbers:values.sort((a,b)=>a-b)});
+localStorage.setItem("results",JSON.stringify(results));
+document.getElementById("resultNumbers").value="";
+showAll();
+alert("Résultat enregistré !");
+}
+
+function showStatistics(){
+let country=document.getElementById("country").value;
+let freq=frequency(country);
+let total=results.filter(r=>r.country===country).length;
+let top=freq.filter(x=>Number(x[1])>0).slice(0,10);
+document.getElementById("statistics").innerHTML=
+"<p>"+country+" : "+total+" tirage(s) enregistré(s).</p>"+
+(top.length?top.map(([n,c])=>String(n).padStart(2,"0")+" : "+c+" fois").join("<br>"):"Pas encore assez de résultats enregistrés.");
+}
+
+function showArchives(){
+document.getElementById("archives").innerHTML=results.length?
+results.map(r=>"<p>🌍 "+r.country+" | "+r.date+"<br>🎱 "+r.numbers.map(n=>String(n).padStart(2,"0")).join(" - ")+"</p>").join("<hr>"):
+"Aucune archive pour le moment.";
+}
+
+function showHistory(){
+document.getElementById("history").innerHTML=pronostics.length?
+pronostics.slice(0,15).map(p=>"<p>🌍 "+p.country+" | "+p.date+"<br>🎱 "+p.numbers.map(n=>String(n).padStart(2,"0")).join(" - ")+"</p>").join("<hr>"):
+"Aucun pronostic généré.";
+}
+
+function showAll(){
+showStatistics();showArchives();showHistory();
+}
+document.getElementById("country").addEventListener("change",showStatistics);
+showAll();
 </script>
 </body>
 </html>

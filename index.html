@@ -102,13 +102,16 @@ return Object.entries(counts)
 .sort((a,b)=>b[1]-a[1]);
 }
 
+
 function generate(){
 const country=document.getElementById("country").value;
 const freq=frequency(country);
 let pool=[];
+
 freq.forEach(([n,count])=>{
 for(let i=0;i<count;i++) pool.push(Number(n));
 });
+
 let chosen=[];
 while(chosen.length<5){
 let n;
@@ -119,21 +122,32 @@ n=Math.floor(Math.random()*90)+1;
 }
 if(!chosen.includes(n)) chosen.push(n);
 }
+
 chosen.sort((a,b)=>a-b);
 lastNumbers=chosen;
+
 document.getElementById("balls").innerHTML=
 chosen.map(n=>'<div class="ball">'+String(n).padStart(2,"0")+'</div>').join("");
+
 let text="👑 LE ROYAUME DES BOULES 👑\n"+
-"🇨🇮 🇧🇯 🇳🇪 PRONOSTIC AFRIQUE\n"+
+"🌍 PRONOSTIC AFRIQUE\n"+
 "Pays : "+country+"\n"+
 "Jeu : 5/90\n"+
 "Boules : "+chosen.map(n=>String(n).padStart(2,"0")).join(" - ")+"\n"+
 "C'est du Roi 💯👑💯";
+
 document.getElementById("copyResult").textContent=text;
-pronostics.unshift({country,numbers:chosen,date:new Date().toLocaleString("fr-FR")});
+
+pronostics.unshift({
+country:country,
+numbers:chosen,
+date:new Date().toLocaleString("fr-FR")
+});
+
 localStorage.setItem("pronostics",JSON.stringify(pronostics));
 showHistory();
 }
+  
 
 function copyPronostic(){
 let text=document.getElementById("copyResult").textContent;

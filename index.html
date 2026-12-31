@@ -11,437 +11,367 @@
 *{box-sizing:border-box}
 body{
  margin:0;background:#101010;color:white;
- font-family:Arial,sans-serif;
+ font-family:Arial,sans-serif
 }
 header{
  text-align:center;padding:24px 10px;
- background:#171717;border-bottom:3px solid gold;
+ background:#191919;border-bottom:3px solid gold
 }
-h1{color:gold;margin:5px;font-size:25px}
-header p{color:#ddd}
-main{max-width:750px;margin:auto;padding:15px}
-.card{
- background:#202020;border:1px solid #9b781c;
- border-radius:12px;padding:16px;margin:15px 0;
-}
+h1{color:gold;font-size:25px}
 h2{color:gold;font-size:19px}
-select,input,button{
+main{max-width:750px;margin:auto;padding:14px}
+.card{
+ background:#202020;border:1px solid #98751e;
+ border-radius:13px;padding:16px;margin:15px 0
+}
+button,select{
  width:100%;padding:13px;margin:7px 0;
- border-radius:8px;border:0;font-size:16px;
+ border:0;border-radius:8px;font-size:16px
 }
-select,input{background:#333;color:white}
-button{
- background:gold;color:#111;
- font-weight:bold;cursor:pointer;
-}
-button:active{transform:scale(.98)}
-.secondary{background:#444;color:white}
-.balls{
- display:flex;flex-wrap:wrap;gap:9px;margin:14px 0;
-}
+button{background:gold;color:#111;font-weight:bold}
+select{background:#333;color:white}
 .ball{
- width:48px;height:48px;border-radius:50%;
- display:flex;align-items:center;justify-content:center;
- background:gold;color:#111;font-weight:bold;font-size:18px;
- box-shadow:0 3px 8px #000;
+ display:inline-flex;width:43px;height:43px;
+ margin:5px;border-radius:50%;background:gold;
+ color:#111;align-items:center;justify-content:center;
+ font-weight:bold;font-size:17px
 }
-.result{
- background:#111;padding:12px;border-radius:8px;
- white-space:pre-wrap;line-height:1.7;
-}
-.item{
- background:#151515;padding:12px;
- border-radius:8px;margin:10px 0;
- line-height:1.7;
-}
-small{color:#bbb}
-footer{text-align:center;color:gold;padding:20px}
+.nap{background:#111;padding:12px;border-radius:9px;margin:10px 0}
+.item{padding:10px;border-bottom:1px solid #444}
+.hot{color:#ff8a48}
+.cold{color:#74caff}
+.result{white-space:pre-wrap;line-height:1.7}
+footer{text-align:center;color:gold;padding:25px}
+small{color:#aaa}
 </style>
 </head>
 
 <body>
-
 <header>
 <h1>👑 LE ROYAUME DES BOULES 👑</h1>
-<p>PRONOSTICS AFRIQUE • GÉNÉRATEUR 5/90</p>
+<p>🔥 VERSION ROYALE • PRONOSTICS AFRIQUE</p>
+<p>C'EST DU ROI 💯👑💯</p>
 </header>
 
 <main>
 
 <div class="card">
-<h2>🌍 CHOISIR LE PAYS</h2>
+<h2>🌍 CHOISIR TON PAYS</h2>
 <select id="country">
-<option value="Niger">🇳🇪 Niger</option>
-<option value="Bénin">🇧🇯 Bénin</option>
-<option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option>
+<option value="Niger">🇳🇪 NIGER</option>
+<option value="Bénin">🇧🇯 BÉNIN</option>
+<option value="Côte d'Ivoire">🇨🇮 CÔTE D'IVOIRE</option>
 </select>
 </div>
 
 <div class="card">
-<h2>🎯 GÉNÉRATEUR AUTOMATIQUE 5/90</h2>
-<p>Génération de cinq boules différentes entre 01 et 90.</p>
-<button onclick="generate()">👑 GÉNÉRER MES 5 BOULES</button>
-<div id="balls" class="balls"></div>
-<div id="copyResult" class="result">
-Ton pronostic apparaîtra ici.
-</div>
-<button onclick="copyPronostic()">📋 COPIER LE PRONOSTIC</button>
+<h2>🔥 GÉNÉRATEUR QUOTIDIEN</h2>
+<p>Une publication quotidienne par pays.</p>
+<button onclick="generateDaily()">👑 GÉNÉRER NAP1 + NAP2</button>
+<div id="daily"></div>
+<button onclick="copyDaily()">📋 COPIER POUR WHATSAPP</button>
+<small>Les sélections du jour restent disponibles sur cet appareil.</small>
 </div>
 
 <div class="card">
-<h2>🔥 LES 10 BOULES LES PLUS FRÉQUENTES</h2>
-<div id="statistics">Aucun résultat enregistré.</div>
+<h2>🔥 NUMÉROS CHAUDS</h2>
+<div id="hot">En attente des résultats.</div>
 </div>
 
 <div class="card">
-<h2>📝 ENREGISTRER UN RÉSULTAT OFFICIEL</h2>
+<h2>❄️ NUMÉROS FROIDS</h2>
+<div id="cold">En attente des résultats.</div>
+</div>
 
+<div class="card">
+<h2>📝 ENREGISTRER UN TIRAGE OFFICIEL</h2>
 <label>Pays</label>
 <select id="resultCountry">
-<option value="Niger">Niger</option>
-<option value="Bénin">Bénin</option>
-<option value="Côte d'Ivoire">Côte d'Ivoire</option>
+<option>Niger</option>
+<option>Bénin</option>
+<option>Côte d'Ivoire</option>
 </select>
-
-<label>Date du tirage</label>
+<label>Date</label>
 <input type="date" id="resultDate">
-
-<label>Les cinq boules gagnantes</label>
-<input id="resultNumbers"
-placeholder="05, 17, 28, 44, 71">
-
-<button onclick="saveResult()">ENREGISTRER LE RÉSULTAT</button>
+<label>Cinq numéros gagnants</label>
+<input id="numbers" placeholder="05, 17, 28, 44, 71"
+style="width:100%;padding:12px">
+<button onclick="saveResult()">ENREGISTRER LE TIRAGE</button>
 </div>
 
 <div class="card">
-<h2>📚 ARCHIVES DES RÉSULTATS</h2>
+<h2>📚 HISTORIQUE DES TIRAGES</h2>
 <div id="archives">Aucune archive.</div>
 </div>
 
 <div class="card">
-<h2>📢 MES PRONOSTICS À PUBLIER</h2>
-<div id="history">Aucun pronostic généré.</div>
+<h2>📢 HISTORIQUE DES PRONOSTICS</h2>
+<div id="history">Aucun pronostic.</div>
+</div>
+
+<div class="card">
+<h2>⚠️ RESPONSABILITÉ</h2>
+<p>Les numéros chauds et froids sont calculés à partir des tirages enregistrés. Les résultats futurs restent aléatoires. Aucun pronostic ne garantit un gain. Jouez avec modération.</p>
 </div>
 
 </main>
 
 <footer>
 👑 C'EST DU ROI 💯👑💯
+<br>LA CHANCE FAIT LA DIFFÉRENCE 🍀
 </footer>
 
 <script>
-"use strict";
+const KEY="royaume_royal_data_v1";
 
-const STORAGE={
- results:"royaume_results_v2",
- pronostics:"royaume_pronostics_v2"
-};
-
-const countries=["Niger","Bénin","Côte d'Ivoire"];
-
-function loadData(key){
+function load(){
  try{
-  const data=JSON.parse(localStorage.getItem(key)||"[]");
-  return Array.isArray(data)?data:[];
+  return JSON.parse(localStorage.getItem(KEY))||
+   {results:[],daily:{},history:[]};
  }catch(e){
-  return [];
+  return {results:[],daily:{},history:[]};
  }
 }
 
-let results=loadData(STORAGE.results);
-let pronostics=loadData(STORAGE.pronostics);
-let lastNumbers=[];
+let data=load();
+let currentText="";
 
-function saveData(){
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+
+function save(){
  try{
-  localStorage.setItem(STORAGE.results,JSON.stringify(results));
-  localStorage.setItem(STORAGE.pronostics,JSON.stringify(pronostics));
+  localStorage.setItem(KEY,JSON.stringify(data));
  }catch(e){
-  alert("Stockage plein ou indisponible.");
+  alert("Impossible de sauvegarder les données.");
  }
 }
 
-function pad(n){
- return String(n).padStart(2,"0");
+function dayKey(){
+ return new Date().toLocaleDateString("en-CA");
 }
 
-function randomNumber(max){
- if(window.crypto && window.crypto.getRandomValues){
-  const array=new Uint32Array(1);
-  const limit=Math.floor(4294967296/max)*max;
-  let value;
-  do{
-   window.crypto.getRandomValues(array);
-   value=array[0];
-  }while(value>=limit);
-  return (value%max)+1;
+function random(){
+ return Math.floor(Math.random()*90)+1;
+}
+
+function statistics(country){
+ let count=Array(91).fill(0);
+
+ data.results.filter(r=>r.country===country)
+ .forEach(r=>r.numbers.forEach(n=>count[n]++));
+
+ return Array.from({length:90},(_,i)=>({
+  number:i+1,
+  count:count[i+1]
+ })).sort((a,b)=>b.count-a.count||a.number-b.number);
+}
+
+function pickWeighted(stats,exclude){
+ let available=stats.filter(x=>!exclude.includes(x.number));
+ let total=available.reduce((s,x)=>s+1+x.count,0);
+ let value=Math.random()*total;
+
+ for(let x of available){
+  value-=1+x.count;
+  if(value<=0)return x.number;
  }
- return Math.floor(Math.random()*max)+1;
+ return available[0].number;
 }
 
-function frequency(country){
- const counts={};
+function generateDaily(){
 
- for(let i=1;i<=90;i++) counts[i]=0;
+ const country=$("country").value;
+ const key=dayKey()+"_"+country;
 
- results
- .filter(r=>r.country===country)
- .forEach(r=>{
-  r.numbers.forEach(n=>{
-   if(counts[n]!==undefined) counts[n]++;
-  });
- });
-
- return Object.entries(counts)
- .sort((a,b)=>Number(b[1])-Number(a[1]) || Number(a[0])-Number(b[0]));
-}
-
-function generate(){
-
- const country=document.getElementById("country").value;
- const freq=frequency(country);
-
- // Chaque boule garde une chance de sortir.
- // Les fréquences historiques ajoutent un poids.
- const pool=freq.map(([n,count])=>({
-  number:Number(n),
-  weight:1+Number(count)
- }));
-
- let chosen=[];
-
- while(chosen.length<5){
-
-  const available=pool.filter(x=>!chosen.includes(x.number));
-
-  const total=available.reduce((s,x)=>s+x.weight,0);
-  let ticket=Math.random()*total;
-  let selected=available[0];
-
-  for(const item of available){
-   ticket-=item.weight;
-   if(ticket<=0){
-    selected=item;
-    break;
-   }
-  }
-
-  chosen.push(selected.number);
- }
-
- chosen.sort((a,b)=>a-b);
- lastNumbers=chosen;
-
- displayBalls(chosen);
-
- const text=
- "👑 LE ROYAUME DES BOULES 👑\n"+
- "🌍 PRONOSTIC AFRIQUE\n"+
- "Pays : "+country+"\n"+
- "Jeu : 5/90\n"+
- "Boules : "+chosen.map(pad).join(" - ")+"\n"+
- "C'est du Roi 💯👑💯";
-
- document.getElementById("copyResult").textContent=text;
-
- pronostics.unshift({
-  country,
-  numbers:chosen,
-  date:new Date().toLocaleString("fr-FR")
- });
-
- pronostics=pronostics.slice(0,200);
-
- saveData();
- showHistory();
-}
-
-function displayBalls(numbers){
- const container=document.getElementById("balls");
- container.replaceChildren();
-
- numbers.forEach(n=>{
-  const ball=document.createElement("div");
-  ball.className="ball";
-  ball.textContent=pad(n);
-  container.appendChild(ball);
- });
-}
-
-async function copyPronostic(){
-
- if(!lastNumbers.length){
-  alert("Génère d'abord un pronostic.");
+ if(data.daily[key]){
+  displayDaily(data.daily[key]);
+  alert("Le programme de ce pays est déjà généré aujourd'hui.");
   return;
  }
 
- const text=document.getElementById("copyResult").textContent;
+ const stats=statistics(country);
+ let nap1=pickWeighted(stats,[]);
+ let nap2=[];
 
+ while(nap2.length<5){
+  let n=pickWeighted(stats,[nap1,...nap2]);
+  nap2.push(n);
+ }
+
+ nap2.sort((a,b)=>a-b);
+
+ const item={
+  country,
+  date:dayKey(),
+  nap1,
+  nap2
+ };
+
+ data.daily[key]=item;
+ data.history.unshift(item);
+ data.history=data.history.slice(0,200);
+
+ save();
+ displayDaily(item);
+ showHistory();
+}
+
+function displayDaily(item){
+
+ currentText=
+ "👑 LE ROYAUME DES BOULES 👑\n"+
+ "🌍 "+item.country+"\n"+
+ "📅 "+item.date+"\n\n"+
+ "🔥 NAP1 : "+pad(item.nap1)+"\n"+
+ "🔥 NAP2 : "+item.nap2.map(pad).join(" - ")+"\n\n"+
+ "C'EST DU ROI 💯👑💯\n"+
+ "🍀 LA CHANCE FAIT LA DIFFÉRENCE";
+
+ const box=$("daily");
+ box.innerHTML="";
+
+ let title=document.createElement("h3");
+ title.textContent="🇦🇫 "+item.country+" • "+item.date;
+ box.appendChild(title);
+
+ const nap1=document.createElement("div");
+ nap1.className="nap";
+ nap1.innerHTML="<b>🔥 NAP1</b><br>";
+ nap1.appendChild(makeBall(item.nap1));
+ box.appendChild(nap1);
+
+ const nap2=document.createElement("div");
+ nap2.className="nap";
+ nap2.innerHTML="<b>🔥 NAP2</b><br>";
+ item.nap2.forEach(n=>nap2.appendChild(makeBall(n)));
+ box.appendChild(nap2);
+}
+
+function makeBall(n){
+ let b=document.createElement("span");
+ b.className="ball";
+ b.textContent=pad(n);
+ return b;
+}
+
+async function copyDaily(){
+ if(!currentText){
+  alert("Génère d'abord ton programme.");
+  return;
+ }
  try{
-  if(navigator.clipboard && window.isSecureContext){
-   await navigator.clipboard.writeText(text);
-  }else{
-   const area=document.createElement("textarea");
-   area.value=text;
-   document.body.appendChild(area);
-   area.select();
-   document.execCommand("copy");
-   area.remove();
-  }
-  alert("👑 Pronostic copié avec succès !");
+  await navigator.clipboard.writeText(currentText);
+  alert("Pronostic copié !");
  }catch(e){
-  alert("Copie impossible. Sélectionne le texte manuellement.");
+  const area=document.createElement("textarea");
+  area.value=currentText;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  alert("Pronostic copié !");
  }
 }
 
 function saveResult(){
 
- const country=document.getElementById("resultCountry").value;
- const date=document.getElementById("resultDate").value;
+ const country=$("resultCountry").value;
+ const date=$("resultDate").value;
+ const numbers=$("numbers").value.trim()
+ .split(/[,;\s-]+/).filter(Boolean).map(Number);
 
- const values=document.getElementById("resultNumbers").value
- .trim()
- .split(/[,;\s-]+/)
- .filter(Boolean)
- .map(Number);
-
- if(!date || values.length!==5 ||
- values.some(n=>!Number.isInteger(n)||n<1||n>90) ||
- new Set(values).size!==5){
-
+ if(!date||numbers.length!==5||
+ numbers.some(n=>!Number.isInteger(n)||n<1||n>90)||
+ new Set(numbers).size!==5){
   alert("Entre une date et cinq numéros différents entre 01 et 90.");
   return;
  }
 
- const duplicate=results.some(r=>
-  r.country===country &&
-  r.date===date &&
-  r.numbers.slice().sort((a,b)=>a-b).join(",")===
-  values.slice().sort((a,b)=>a-b).join(",")
- );
-
- if(duplicate){
-  alert("Ce résultat est déjà enregistré.");
+ if(data.results.some(r=>r.country===country&&r.date===date)){
+  alert("Un tirage existe déjà pour ce pays et cette date.");
   return;
  }
 
- results.unshift({
-  country,
-  date,
-  numbers:values.sort((a,b)=>a-b)
+ data.results.unshift({
+  country,date,
+  numbers:numbers.sort((a,b)=>a-b)
  });
 
- results=results.slice(0,1000);
-
- saveData();
-
- document.getElementById("resultNumbers").value="";
-
+ $("numbers").value="";
+ save();
  showAll();
-
- alert("Résultat enregistré avec succès !");
+ alert("Tirage enregistré !");
 }
 
-function makeItem(title,detail){
- const div=document.createElement("div");
- div.className="item";
+function showTemperature(){
 
- const strong=document.createElement("strong");
- strong.textContent=title;
+ const country=$("country").value;
+ const stats=statistics(country);
+ const hot=stats.slice(0,10);
+ const cold=stats.slice().reverse().slice(0,10);
 
- const content=document.createElement("div");
- content.textContent=detail;
+ $("hot").innerHTML="";
+ $("cold").innerHTML="";
 
- div.append(strong,content);
- return div;
-}
+ hot.forEach(x=>{
+  let div=document.createElement("div");
+  div.className="item hot";
+  div.textContent=pad(x.number)+" : "+x.count+" fois";
+  $("hot").appendChild(div);
+ });
 
-function showStatistics(){
-
- const country=document.getElementById("country").value;
- const freq=frequency(country);
-
- const total=results.filter(r=>r.country===country).length;
- const top=freq.filter(x=>Number(x[1])>0).slice(0,10);
-
- const container=document.getElementById("statistics");
- container.replaceChildren();
-
- const info=document.createElement("p");
- info.textContent=country+" : "+total+" tirage(s) enregistré(s).";
- container.appendChild(info);
-
- if(!top.length){
-  container.appendChild(document.createTextNode(
-   "Pas encore de résultats enregistrés."
-  ));
-  return;
- }
-
- top.forEach(([n,c],index)=>{
-  container.appendChild(
-   makeItem(
-    "🏆 "+(index+1)+". Boule "+pad(n),
-    c+" apparition(s)"
-   )
-  );
+ cold.forEach(x=>{
+  let div=document.createElement("div");
+  div.className="item cold";
+  div.textContent=pad(x.number)+" : "+x.count+" fois";
+  $("cold").appendChild(div);
  });
 }
 
 function showArchives(){
-
- const container=document.getElementById("archives");
- container.replaceChildren();
-
- if(!results.length){
-  container.textContent="Aucune archive pour le moment.";
+ $("archives").innerHTML="";
+ if(!data.results.length){
+  $("archives").textContent="Aucune archive.";
   return;
  }
-
- results.slice(0,100).forEach(r=>{
-  container.appendChild(
-   makeItem(
-    "🌍 "+r.country+" | "+r.date,
-    "🎱 "+r.numbers.map(pad).join(" - ")
-   )
-  );
+ data.results.slice(0,100).forEach(r=>{
+  let div=document.createElement("div");
+  div.className="item";
+  div.textContent=r.country+" | "+r.date+" : "+r.numbers.map(pad).join(" - ");
+  $("archives").appendChild(div);
  });
 }
 
 function showHistory(){
-
- const container=document.getElementById("history");
- container.replaceChildren();
-
- if(!pronostics.length){
-  container.textContent="Aucun pronostic généré.";
+ $("history").innerHTML="";
+ if(!data.history.length){
+  $("history").textContent="Aucun pronostic.";
   return;
  }
-
- pronostics.slice(0,50).forEach(p=>{
-  container.appendChild(
-   makeItem(
-    "🌍 "+p.country+" | "+p.date,
-    "🎱 "+p.numbers.map(pad).join(" - ")
-   )
-  );
+ data.history.slice(0,100).forEach(r=>{
+  let div=document.createElement("div");
+  div.className="item";
+  div.textContent=r.date+" | "+r.country+
+  " | NAP1 "+pad(r.nap1)+
+  " | NAP2 "+r.nap2.map(pad).join("-");
+  $("history").appendChild(div);
  });
 }
 
 function showAll(){
- showStatistics();
+ showTemperature();
  showArchives();
  showHistory();
+
+ const key=dayKey()+"_"+$("country").value;
+ if(data.daily[key])displayDaily(data.daily[key]);
 }
 
-document.getElementById("country")
-.addEventListener("change",showStatistics);
+$("country").addEventListener("change",showAll);
 
-document.getElementById("resultDate").value=
-new Date().toLocaleDateString("en-CA");
-
+$("resultDate").value=dayKey();
 showAll();
-
 </script>
 </body>
 </html>
